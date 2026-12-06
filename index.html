@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тамара Полякова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a glamorous evening astrology show, told as a slide deck
+   IDEA the studio's big screen: one gilded slide per theme of her chart
+   PICTURE her real natal wheel on a starry sky, plus a gilded medallion per slide
+   COLOUR midnight blue ground, champagne gold ink, sky blue, rose for tension, sea for harmony
+   TYPE Philosopher for titles + Manrope for text
+   LAYOUT stacked full-width slides in a gold frame; title + medallion left, reasoning right; phone stacks */
+:root{color-scheme:dark;--bg:#06102f;--bg2:#0b1a4d;--card:#10235f;--ink:#f3ecdc;--mute:#b9c3e0;--gold:#f0c674;--gold2:#d99a3e;--sky:#8ab8ff;--rose:#ff8fa3;--sea:#7fe0d0;--line:rgba(240,198,116,.32)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Manrope,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+.track{position:relative;z-index:1;flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+#deck{display:contents}
+.card{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex}
+.card>.slide{width:100%;max-height:100%;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.gold{background:linear-gradient(180deg,#fff0c4 0%,var(--gold) 45%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{padding:clamp(16px,3vw,40px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{flex:none;position:relative;z-index:9;background:rgba(6,16,47,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar .in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:4px max(2vw,12px)}
+.bar .nm{font-family:Philosopher,serif;font-weight:700;font-size:18px;white-space:nowrap}
+.bar .ttl{color:var(--mute);font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;padding-left:6px}
+.bar .ct{color:var(--gold);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;margin-right:4px}
+.bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold);font-size:19px;cursor:pointer;flex:none;transition:background .2s,transform .2s}
+.bar button:hover{background:var(--card);transform:translateY(-1px)}
+.bar button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+.bar button:focus-visible,.menu button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.prog{height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;transition:width .4s;box-shadow:0 0 8px var(--gold)}
+.menu{position:fixed;inset:0;z-index:15;background:rgba(4,10,32,.8);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 16px;animation:fade .25s both}
+.menu[hidden]{display:none}
+.mi{width:min(760px,100%);border:1px solid var(--gold);border-radius:22px;background:var(--bg2);padding:16px 20px 20px;max-height:100%;overflow:auto;animation:rise .35s both}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:Philosopher,serif;font-size:26px}
+.mh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:6px}
+.toc a{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;border:1px solid transparent;font-size:15px}
+.toc a span{color:var(--gold);width:1.6em;flex:none;font-variant-numeric:tabular-nums}
+.toc a.on,.toc a:hover{border-color:var(--line);background:var(--card)}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.bar .ttl{display:none}.bar .nm{flex:1;font-size:16px}.bar .in{gap:5px}.bar .ct{font-size:13px}}
+</style>
+
+<div id="stars" aria-hidden="true"><b class="shoot"></b></div>
+<div id="intro" role="dialog" aria-label="Заставка">
+<svg class="ring" id="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<div class="ic">
+<p class="ik">Тамара Полякова · 25 июня 1997 · Москва</p>
+<h1 class="gold it">Готова узнать свою звёздную судьбу?</h1>
+<p class="is">22 карточки о характере, любви, деньгах и о том, что ждёт в 2027 году</p>
+<div class="ib"><button id="go" class="b1">Да, открыть карту</button><button id="fear" class="b2">Мне страшно</button></div>
+<p class="isnd">Со звуком: включи громкость</p>
+</div>
+</div>
+<div class="bar">
+<div class="in"><span class="nm gold">Натальная карта</span><span class="ttl" id="curT">Обложка</span><span class="ct" id="cnt"></span><button id="snd" aria-label="Музыка и звуки" aria-pressed="true">♪</button><button id="menuB" aria-label="Содержание" aria-expanded="false">☰</button><button id="prev" aria-label="Предыдущая карточка">‹</button><button id="next" aria-label="Следующая карточка">›</button></div>
+<div class="prog" id="prog"></div>
+</div>
+<div class="menu" id="menu" hidden><div class="mi"><div class="mh"><b class="gold">Содержание</b><button id="menuX" aria-label="Закрыть">×</button></div><nav class="toc" id="toc"></nav></div></div>
+
+
+<style>
+.sky{}
+.hint{color:var(--sky);font-size:15px;margin:16px 0 0;display:flex;align-items:center;gap:8px}
+.hint i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.slide{max-width:1280px;margin:0 auto;position:relative;border:1.5px solid var(--gold);border-radius:28px;padding:clamp(22px,4vw,56px);background:linear-gradient(160deg,rgba(23,46,128,.55),rgba(8,20,64,.75));box-shadow:inset 0 0 0 6px rgba(6,16,47,.9),inset 0 0 0 7px var(--line)}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover .kick{color:var(--sky);font-size:17px;margin:0 0 10px}
+.cover h1{font-size:clamp(52px,8.5vw,108px);font-weight:700}
+.cover .meta{color:var(--mute);font-size:17px;margin:16px 0 22px}
+.cover .lead{font-size:clamp(18px,2vw,21px);margin:0 0 22px;max-width:36ch}
+.chips{display:grid;gap:10px}
+.chip{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(6,16,47,.5)}
+.chip .g{grid-row:span 2;width:48px;height:48px}
+.med svg{width:100%;height:100%;display:block;overflow:visible}
+.chip b{font-family:Philosopher,serif;font-size:20px}
+.chip span{color:var(--mute);font-size:14.5px}
+.fig{position:relative;aspect-ratio:1;width:100%;max-width:620px;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:Manrope,sans-serif}
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.note{color:var(--mute);font-size:13.5px;margin:14px 0 0}
+@media(max-width:860px){.cover{grid-template-columns:minmax(0,1fr);min-height:0}.cover .fig{order:2}.cover .chips{order:3}}
+</style>
+<div class="track" id="track">
+<header class="band sky card" id="s-cover" data-t="Обложка"><div class="slide cover">
+<div>
+<p class="kick">Натальная карта · выпуск с гостьей</p>
+<h1 class="gold">Тамара Полякова</h1>
+<p class="meta">25 июня 1997 · 10:15 · Москва · система домов Плацидус</p>
+<p class="lead">Нежный Рак в короне Льва. Живёт друзьями и чувствами, зарабатывает через людей, а в 2027 году сдаёт главный экзамен Сатурна.</p>
+<div class="chips">
+<div class="chip"><div class="g med" data-g="☉"></div><b>Солнце в Раке</b><span>суть: забота, семья, память, 11 дом друзей</span></div>
+<div class="chip"><div class="g med" data-g="♌"></div><b>Асцендент во Льве</b><span>образ: королева с безупречной укладкой</span></div>
+<div class="chip"><div class="g med" data-g="☽"></div><b>Луна в Рыбах</b><span>чувства: эмпат, живёт отношениями</span></div>
+</div>
+<p class="note">Развлекательный разбор в духе астрологического шоу. Игра, а не научный прогноз.</p>
+<p class="hint">Листай карточки свайпом или кнопками <i>→</i></p>
+</div>
+<div class="fig" id="wheel" role="img" aria-label="Натальная карта Тамары: зодиакальный круг, дома, планеты и аспекты"></div>
+</div></header>
+
+<style>
+.sl{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.sl .lft{display:flex;flex-direction:column;gap:16px}
+.sl h2{font-size:clamp(34px,4.2vw,54px);font-weight:700}
+.sl .sub{color:var(--sky);font-weight:700;font-size:15.5px}
+.med{width:min(220px,60%);aspect-ratio:1}
+.med svg{width:100%;height:100%;display:block}
+.verdict{font-family:Philosopher,serif;font-size:clamp(21px,2.2vw,26px);line-height:1.28;margin:0;padding-left:16px;border-left:2px solid var(--gold)}
+.blk{margin-bottom:22px}
+.blk h3{font-size:22px;color:var(--gold);margin-bottom:8px}
+.blk p{margin:0 0 12px;max-width:70ch}
+.blk ul{margin:0;padding-left:20px;max-width:70ch}
+.blk li{margin-bottom:8px}
+.blk b{color:var(--ink)}
+.tip{background:rgba(138,184,255,.1);border:1px solid rgba(138,184,255,.35);border-radius:16px;padding:16px 18px;max-width:72ch}
+.tip h3{color:var(--sky)}
+.asp{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:6px}
+.asp div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(6,16,47,.45)}
+.asp div.t{border-color:rgba(255,143,163,.5)}
+.asp div.h{border-color:rgba(127,224,208,.5)}
+.asp strong{display:block;font-size:15px}
+.asp .t strong{color:var(--rose)}
+.asp .h strong{color:var(--sea)}
+.asp span{font-size:14.5px;color:var(--mute)}
+.vote{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.vote button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.vote button:hover{border-color:var(--gold)}
+.vote button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vote button[aria-pressed=true].yes{background:var(--sea);color:#062a25;border-color:var(--sea)}
+.vote button[aria-pressed=true].no{background:var(--rose);color:#2d0812;border-color:var(--rose)}
+.vote span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.sl{grid-template-columns:minmax(0,1fr)}.med{width:150px}}
+</style>
+<main id="deck"></main>
+
+<style>
+.mrow{display:grid;grid-template-columns:8em minmax(0,1fr) 2em;gap:12px;align-items:center;font-size:15px;margin-bottom:8px;max-width:560px}
+.mrow i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.mrow.w i{background:linear-gradient(90deg,#3d6fe0,var(--sky))}
+.mrow em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-bottom:18px}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(6,16,47,.45)}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-family:Philosopher,serif;font-size:20px;color:var(--gold)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold)}
+td.n{white-space:nowrap}
+.ev{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ev .w{font-family:Philosopher,serif;font-weight:700;color:var(--sky);font-size:19px}
+.ev .w small{display:block;font-family:Manrope,sans-serif;font-weight:600;color:var(--mute);font-size:13px}
+.ev.big .w{color:var(--gold)}
+.ev h3{font-size:19px;margin-bottom:4px}
+.ev p{margin:0;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.cards div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(6,16,47,.45)}
+.cards h3{color:var(--gold);font-size:21px;margin-bottom:6px}
+.cards p{margin:0;font-size:15.5px}
+.qs li{margin-bottom:12px;font-size:17px}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}.ev{grid-template-columns:minmax(0,1fr);gap:4px}.mrow{grid-template-columns:7em minmax(0,1fr) 2em}}
+</style>
+
+<style>
+.fin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.fin h2{font-size:clamp(36px,4.6vw,58px);margin-bottom:14px}
+.fin ol{padding-left:22px;margin:16px 0 0}
+.fin li{margin-bottom:10px}
+.meter{border:1px solid var(--line);border-radius:20px;padding:24px;background:rgba(6,16,47,.55);align-self:start}
+.meter .big{font-family:Philosopher,serif;font-weight:700;font-size:clamp(56px,8vw,88px);line-height:1}
+.meter .track{height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:16px 0 12px;overflow:hidden}
+.meter .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .5s}
+details summary{cursor:pointer;font-family:Philosopher,serif;color:var(--gold);font-size:24px;min-height:44px;display:flex;align-items:center}
+footer{padding:26px 0 0;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:860px){.fin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sky card" id="s-final" data-t="Итог выпуска"><div class="slide fin">
+<div>
+<h2 class="gold">Итог выпуска</h2>
+<p class="verdict">Нежная королева с душой мамочки. Судьба велит ей перестать спасать всех вокруг и заработать на себя.</p>
+<p style="margin-top:18px">Если собрать карту в одну мысль: у Тамары огромный эмоциональный ресурс (10 баллов воды) и мощная социальная сеть (три личные планеты в 11 доме), но почти нет «земли», то есть опоры, режима и умения монетизировать себя. Вся карта подсказывает, что её рост начинается там, где чувства и связи превращаются в систему и деньги. Северный узел во 2 доме прямо об этом.</p>
+<ol>
+<li>Деньги искать через людей: личный бренд, рекомендации, своя аудитория.</li>
+<li>Работу выбирать гибкую и красивую, а несколько направлений сразу считать нормой.</li>
+<li>В любви смотреть на поступки, а не на образ, и приглядеться к друзьям.</li>
+<li>Каждую импульсивную покупку откладывать на сутки.</li>
+<li>В 2027 году вложиться в учёбу и дальние поездки.</li>
+<li>Доводить начатое до конца, даже когда скучно.</li>
+</ol>
+</div>
+<div class="meter" aria-live="polite">
+<div class="big gold" id="pct">0%</div>
+<div class="track"><i id="trk"></i></div>
+<p id="scoreTxt" style="margin:0;color:var(--mute)">Отвечай «Согласна» или «Мимо» на каждом слайде, и здесь появится процент попадания.</p>
+<p style="margin:16px 0 0"><b style="color:var(--gold)">Вопрос для самопроверки:</b> берёшь ли ты деньги за то, что умеешь лучше всего? Если нет, то с этого и начинается 2027 год.</p>
+</div>
+</div></section>
+
+<section class="band card" id="s-data" data-t="Данные карты"><div class="slide">
+<h2 class="gold" style="font-size:clamp(34px,4.2vw,54px);margin-bottom:6px">Данные карты</h2>
+<div id="tech"></div>
+<footer>Натальная карта Тамары Поляковой · расчёт astro-online.ru, Плацидус · развлекательный формат</footer>
+</div></section>
+</div>
+
+<style>
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#1b3a9a 0%,#0b1a4d 45%,#06102f 100%)}
+#stars i{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:tw 4s ease-in-out infinite}
+#stars .shoot{position:absolute;top:10%;left:-12%;width:160px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(18deg);animation:shoot 11s linear infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}2%{opacity:1}10%{transform:translate(70vw,23vw) rotate(18deg);opacity:0}100%{opacity:0}}
+.rays{transform-origin:100px 100px;animation:spin 70s linear infinite}
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#1d3fa8 0%,#0a1850 50%,#040b26 100%);transition:opacity .9s ease,transform .9s ease;overflow:hidden}
+#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.ring{position:absolute;width:min(94vmin,780px);height:auto;animation:spin 120s linear infinite;opacity:.5}
+.ic{position:relative;text-align:center;padding:0 20px;max-width:820px}
+.ik{color:var(--sky);margin:0;font-size:16px;animation:rise 1s both}
+.it{font-size:clamp(40px,7vw,86px);margin:12px 0 14px;animation:rise 1.2s .2s both}
+.is{color:var(--mute);font-size:clamp(16px,1.8vw,19px);margin:0;animation:rise 1s .5s both}
+.ib{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;animation:rise 1s .8s both}
+.isnd{color:var(--mute);font-size:13.5px;margin:16px 0 0;animation:fade 1s 1.2s both}
+.b1,.b2{font:700 17px Manrope,sans-serif;min-height:54px;padding:0 30px;border-radius:99px;cursor:pointer}
+.b1{border:0;color:#1a1204;background:linear-gradient(180deg,#fff0c4,#f0c674 50%,#d99a3e);animation:pulse 2.4s 1.8s infinite}
+.b2{border:1px solid var(--line);background:rgba(6,16,47,.4);color:var(--ink)}
+.b1:focus-visible,.b2:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,198,116,.55)}70%,100%{box-shadow:0 0 0 20px rgba(240,198,116,0)}}
+.js .card:not(.on) .lft>*,.js .card:not(.on) .rgt>*,.js .card:not(.on) .cover>*,.js .card:not(.on) .fin>*,.js .card:not(.on)#s-data .slide>*{opacity:0}
+.js .card.on .lft>*,.js .card.on .rgt>*,.js .card.on .cover>*,.js .card.on .fin>*,.js .card.on#s-data .slide>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.card.on .lft>:nth-child(2){animation-delay:.06s}.card.on .lft>:nth-child(3){animation-delay:.12s}.card.on .lft>:nth-child(4){animation-delay:.18s}.card.on .lft>:nth-child(5){animation-delay:.24s}
+.card.on .rgt>:nth-child(1){animation-delay:.12s}.card.on .rgt>:nth-child(2){animation-delay:.18s}.card.on .rgt>:nth-child(3){animation-delay:.24s}.card.on .rgt>:nth-child(n+4){animation-delay:.3s}
+.card.on .cover>:nth-child(2),.card.on .fin>:nth-child(2){animation-delay:.25s}
+.js .card.on .lft>.med{animation:pop 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .card .lft>*,.js .card .rgt>*,.js .card .cover>*,.js .card .fin>*,.js .card#s-data .slide>*{opacity:1!important}#stars .shoot{display:none}}
+@media(min-width:1000px) and (min-height:620px){
+.band{padding:14px 2vw 18px}
+.slide{padding:clamp(20px,2.6vh,32px) 38px;border-radius:24px;font-size:15.5px;line-height:1.55}
+.sl{grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:2.6em}
+.sl .lft{gap:.9em}
+.sl h2{font-size:2.7em}
+.sl .sub{font-size:1em}
+.med{width:7.4em}
+.verdict{font-size:1.3em}
+.vote button{font-size:.95em}
+.rgt:not(.wide){column-count:2;column-gap:2.6em;column-rule:1px solid rgba(240,198,116,.15)}
+.rgt>*{break-inside:avoid}
+.rgt>.blk,#tl{break-inside:auto}
+.blk h3{break-after:avoid}
+.blk p,.blk li,.asp>div,.tip,.facts,.mrow{break-inside:avoid}
+.ev{break-inside:avoid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:.8em;padding:.6em 0}
+.ev .w{font-size:1.2em}
+.ev h3{font-size:1.1em}
+.blk{margin-bottom:1em}
+.blk h3{font-size:1.25em;margin-bottom:.35em}
+.blk p{margin-bottom:.6em}
+.blk li{margin-bottom:.3em}
+.asp{grid-template-columns:minmax(0,1fr);gap:.5em}
+.asp div{padding:.5em .8em}
+.asp strong{font-size:.97em}
+.asp span{font-size:.94em}
+.tip{padding:.8em 1em;border-radius:14px}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em;margin-bottom:1.1em}
+.facts div{padding:.5em .8em}
+.facts small{font-size:.84em}
+.facts b{font-size:1.3em}
+.mrow{font-size:.95em;max-width:none}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.cards div{padding:1em 1.1em}
+.cards h3{font-size:1.35em}
+.cards p{font-size:1em}
+.qs li{margin-bottom:.5em;font-size:1.1em}
+table{font-size:.95em}
+.cover{gap:40px}
+.cover .fig{max-width:min(600px,74svh)}
+#tech{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:1.3em;align-items:start}
+#tech .tbl{margin-top:0!important}
+#tech table{font-size:.88em}
+#tech th,#tech td{padding:.3em .5em}
+#tech .note{grid-column:1/-1;margin:0}
+#s-data h2{font-size:2.6em!important}
+.sl{align-content:center}
+.cover .kick{font-size:1.05em}
+.cover h1{font-size:4.9em}
+.cover .meta{font-size:1.02em;margin:.8em 0 1.1em}
+.cover .lead{font-size:1.25em;margin-bottom:1.1em}
+.chips{gap:.55em}
+.chip{grid-template-columns:2.9em minmax(0,1fr);gap:.1em .9em;padding:.55em .9em}
+.chip .g{width:2.9em;height:2.9em}
+.chip b{font-size:1.25em}
+.chip span{font-size:.92em}
+.cover .note{font-size:.85em}
+.hint{font-size:.95em}
+.fin h2{font-size:2.9em}
+.fin ol{margin-top:.7em}
+.fin li{margin-bottom:.4em}
+.meter{padding:1.3em}
+.meter .big{font-size:4.6em}
+}
+</style>
+<script>
+{
+document.documentElement.classList.add('js');
+const snd={on:true};try{snd.on=localStorage.getItem('tp-sound')!=='off'}catch(e){}
+let ac=null,master=null,fx=null,mus=null,noiseB=null,mTimer=null,chI=0;
+function initA(){if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return}
+ try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ master=ac.createGain();master.gain.value=snd.on?.9:0;master.connect(ac.destination);
+ fx=ac.createDelay(1);fx.delayTime.value=.34;const fb=ac.createGain();fb.gain.value=.38;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;fx.connect(lp);lp.connect(fb);fb.connect(fx);const wet=ac.createGain();wet.gain.value=.5;lp.connect(wet);wet.connect(master);
+ mus=ac.createGain();mus.gain.value=0;const mlp=ac.createBiquadFilter();mlp.type='lowpass';mlp.frequency.value=1800;mus.connect(mlp);mlp.connect(master);mlp.connect(fx);
+ noiseB=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const d=noiseB.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function tone(n,t,dur,o={}){if(!ac)return;const os=ac.createOscillator(),g=ac.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(o.hz||mf(n),t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+dur);const v=o.vol??.2,at=o.at??.008;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);os.connect(g);g.connect(o.dest||master);if(o.wet!==false)g.connect(fx);os.start(t);os.stop(t+dur+.05)}
+function bell(n,t,v=.12,dest){tone(n,t,1.6,{vol:v,dest});tone(n+12,t,.9,{vol:v*.35,dest,type:'triangle'})}
+function sfx(k){if(!ac||!snd.on)return;const t=ac.currentTime+.01;
+ if(k==='swipe'){const s=ac.createBufferSource();s.buffer=noiseB;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(3200,t+.32);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+.4);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.45);bell(88+[0,2,4,7,9][Math.floor(Math.random()*5)],t+.12,.05)}
+ if(k==='tap')tone(0,t,.12,{hz:1180,vol:.09,wet:false});
+ if(k==='yes'){[76,81,88].forEach((n,j)=>bell(n,t+j*.08,.11))}
+ if(k==='no'){tone(0,t,.22,{hz:330,to:220,type:'triangle',vol:.16,wet:false});tone(0,t+.18,.3,{hz:247,to:165,type:'triangle',vol:.14,wet:false})}
+ if(k==='open'){[62,66,69,74,78,81,86,90,93].forEach((n,j)=>bell(n,t+j*.07,.08));[50,57,62,66].forEach(n=>tone(n,t+.3,3,{vol:.06,at:.8,type:'triangle'}))}}
+const CH=[[50,57,61,66],[47,54,57,62],[43,50,54,59],[45,52,57,61]];
+const PEN=[74,76,78,81,83,86,88,90];
+function bar(){if(!ac||!snd.on)return;const t=ac.currentTime+.05,c=CH[chI++%CH.length];
+ c.forEach((n,j)=>{tone(n,t,5.2,{vol:.05,at:1.6,type:j?'sine':'triangle',dest:mus});tone(n+12,t+.2,4.6,{vol:.015,at:2,dest:mus})});
+ tone(c[0]-12,t,5,{vol:.07,at:1,dest:mus});
+ for(let k=0;k<8;k++)if(Math.random()<.6)bell(PEN[Math.floor(Math.random()*PEN.length)],t+k*.5+Math.random()*.1,.035,mus)}
+function startMusic(){if(!ac||mTimer)return;mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setTargetAtTime(1,ac.currentTime,1.2);bar();mTimer=setInterval(bar,4000)}
+function stopMusic(){clearInterval(mTimer);mTimer=null;if(mus)mus.gain.setTargetAtTime(0,ac.currentTime,.3)}
+function setSound(v){snd.on=v;try{localStorage.setItem('tp-sound',v?'on':'off')}catch(e){}
+ if(v){initA();if(!ac)return;master.gain.setTargetAtTime(.9,ac.currentTime,.1);if(ready)startMusic();sfx('tap')}else if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.1);stopMusic()}}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else if(snd.on)ac.resume().catch(()=>{})});
+
+const fs='︎';
+const GF="Manrope, 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols', 'Noto Sans Symbols 2', sans-serif";
+const gcv=document.createElement('canvas').getContext('2d');const gc={};
+const ink=(ch,sz)=>{const k=ch+'|'+sz;if(gc[k])return gc[k];let v=null;try{gcv.font=`${sz}px ${GF}`;const m=gcv.measureText(ch);if(m.actualBoundingBoxAscent!==undefined&&(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)>0)v=[(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,m.actualBoundingBoxRight+m.actualBoundingBoxLeft,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent]}catch(e){}return gc[k]=v};
+const glyph=(ch,cx,cy,sz,fill,extra='',box=0)=>{const t=ch+fs;if(box){const m0=ink(t,sz);if(m0&&Math.max(m0[2],m0[3])>0)sz=+(sz*Math.min(2.4,Math.max(.6,box/Math.max(m0[2],m0[3])))).toFixed(2)}const m=ink(t,sz);return m?`<text x="${(cx-m[0]).toFixed(2)}" y="${(cy-m[1]).toFixed(2)}" font-family="${GF.replace(/'/g,'&#39;')}" font-size="${sz}" fill="${fill}">${extra}${t}</text>`:`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-family="${GF.replace(/'/g,'&#39;')}" font-size="${sz}" fill="${fill}">${extra}${t}</text>`};
+let gid=0;
+const med=(g)=>{const u=++gid;let r='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180,l=i%2?78:92;r+=`<line x1="${100+52*Math.cos(a)}" y1="${100+52*Math.sin(a)}" x2="${100+l*Math.cos(a)}" y2="${100+l*Math.sin(a)}" stroke="url(#mg${u})" stroke-width="${i%2?2:3.5}" stroke-linecap="round"/>`}
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="mg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#d99a3e"/></linearGradient><radialGradient id="mb${u}" cx="40%" cy="35%"><stop offset="0" stop-color="#2a4fb8"/><stop offset="1" stop-color="#0b1a4d"/></radialGradient></defs><g class="rays">${r}</g><circle cx="100" cy="100" r="50" fill="url(#mb${u})" stroke="url(#mg${u})" stroke-width="3"/><circle cx="100" cy="100" r="43" fill="none" stroke="#f0c674" stroke-opacity=".4"/>${glyph(g,100,100,46,'#f0c674','',46)}</svg>`};
+const asp=a=>`<div class="asp">${a.map(x=>`<div class="${x[0]}"><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join('')}</div>`;
+
+const S=[
+{id:'passport',t:'Паспорт карты',g:'✶',sub:'Стихии, кресты, доминанты',q:'Карта, в которой воды больше, чем во всех остальных стихиях вместе.',vote:0,
+ b:`<div class="facts"><div><small>Солнце</small><b>Рак 3°</b></div><div><small>Асцендент</small><b>Лев 29°</b></div><div><small>Луна</small><b>Рыбы 3°</b></div><div><small>MC</small><b>Телец 16°</b></div><div><small>Сильный дом</small><b>11 дом</b></div><div><small>Фаза Луны</small><b>III четверть</b></div></div>
+ <div class="blk"><h3>Баланс стихий и крестов</h3><div id="elem"></div></div>
+ <div class="blk"><h3>Почему это важно</h3><p>Стихии показывают, на каком «топливе» работает человек. У Тамары 10 баллов воды: Солнце, Меркурий и Венера в Раке плюс Луна в Рыбах. Это значит, что решения она принимает через ощущение «мне здесь хорошо или нет», а не через таблицу плюсов и минусов.</p><p>Земля всего 1 балл. Практичность, режим, деньги и тело не даются ей по умолчанию, их приходится строить сознательно. Именно поэтому кармический узел стоит в земной Деве: карта сама подсказывает, где у неё зона роста.</p><p>Кардинальный крест 11 баллов: она человек старта. Идеи, новые проекты и знакомства запускает легко. Фиксированных планет почти нет, поэтому удержать, довести и закрепить сложнее всего.</p></div>
+ <div class="blk"><h3>Доминанты карты</h3><ul><li><b>11 дом.</b> Три личные планеты: Солнце, Меркурий, Венера. Жизнь проходит в команде, в компании, в соцсетях.</li><li><b>Рак.</b> Знак-лидер: семья, забота, память, «свои люди».</li><li><b>Луна.</b> Управительница Рака и самая «выразительная» планета: два точных аспекта из четырёх точных в карте приходятся на неё.</li></ul></div>`},
+{id:'baza',t:'Астробаза',g:'☉',sub:'Солнце в Раке · 11 дом',q:'Мамочка компании: накормит, выслушает и запомнит, кто на кого обиделся в 2019 году.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Солнце — это ядро личности, то, ради чего человек живёт. Рак — знак заботы, дома и эмоциональной памяти. Поэтому её главная потребность — быть нужной и чувствовать «своих». Солнце на 3° — ранние градусы знака, качество Рака у неё в чистом виде.</p><p>11 дом отвечает за друзей, сообщества, соцсети и мечты о будущем. Солнце здесь значит, что она раскрывается не наедине, а среди единомышленников. Её «дом» — это компания людей, а сама она часто становится его хозяйкой.</p></div>
+ <div class="blk"><h3>Как это проявляется</h3><ul><li>Организует встречи, дни рождения, общие чаты и подарки «от всех».</li><li>Помнит даты, привычки и обиды всех друзей.</li><li>Ей важно выделиться в группе: равенство да, но со своей изюминкой.</li><li>Может быть непредсказуемой: сегодня всех обнимает, завтра хочет тишины.</li></ul></div>
+ <div class="tip"><h3>Совет</h3><p>Заботиться о других — суперсила, но в ведро без дна. Ей нужна своя «компания для себя»: пара людей, которые заботятся о ней так же, как она о них.</p></div>`},
+{id:'lichinka',t:'Внешняя личинка',g:'♌',sub:'Асцендент 29° Льва',q:'Снаружи королева, которая входит в комнату так, что все оборачиваются.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Асцендент — это первое впечатление и манера держаться. Лев на Асценденте даёт осанку, яркость и желание, чтобы её заметили и оценили. Внутри при этом Рак, которому важно, чтобы его не ранили. Получается королева, которая потом три дня прокручивает в голове, правильно ли её поняли.</p><p>29° — последний, «кармический» градус знака. Рядом уже Дева, поэтому корона сидит идеально ровно: она замечает каждую складку на скатерти и строже к себе, чем кажется со стороны.</p><p>Управитель Асцендента Солнце стоит в 11 доме. Она показывает себя миру через компанию: в толпе друзей светится, а одна быстро гаснет.</p></div>
+ <div class="blk"><h3>Как это проявляется</h3><ul><li>Любит красиво одеваться и выглядеть «собранно».</li><li>Очень чувствительна к похвале и к критике внешности.</li><li>В новой компании быстро становится центром внимания.</li></ul></div>
+ <div class="tip"><h3>Важная оговорка</h3><p>Если время рождения сбито хотя бы на 10–15 минут, Асцендент уйдёт в Деву. Тогда образ станет скромнее, деловитее и «тише». Стоит проверить время по справке из роддома.</p></div>`},
+{id:'luna',t:'Внутренний мир',g:'☽',sub:'Луна в Рыбах · 7 дом',q:'Чувствует чужое настроение раньше, чем человек открыл рот, и плачет над рекламой с собаками.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Луна — это эмоции, потребности и то, как человек успокаивается. Рыбы — самый чувствительный знак зодиака, без границ между «моё» и «чужое». Поэтому она эмпат: настроение других впитывает как губка.</p><p>7 дом — партнёрство. Луна здесь значит, что эмоциональное равновесие зависит от партнёра. С хорошим человеком она расцветает, с токсиком тонет вместе с ним. На выбор спутника влияют родные: мнение мамы и подруг весит больше, чем она признаёт. Ещё такая Луна даёт переменчивую общественную жизнь и возможную популярность.</p><p>Луна убывающая, III четверть. Это зрелая энергия: умение подводить итоги и избавляться от лишнего, а не бросаться во всё новое сразу.</p></div>
+ <div class="blk"><h3>Аспекты Луны</h3>${asp([['t','Квадрат Плутону, точный','Эмоции «всё или ничего». Обиды долгие, ревность сильная. Зато после кризиса она перерождается и становится сильнее.'],['h','Трин Солнцу, точный','Голова и сердце в ладу. Внутренне цельная, умеет договориться сама с собой.'],['h','Трин Меркурию, точный','Говорит о чувствах легко и красиво. Подруга для разговоров до трёх ночи.']])}</div>
+ <div class="tip"><h3>Совет</h3><p>Луне в Рыбах нужна вода и тишина: ванна, море, музыка, сон. И правило: прежде чем спасать чужое настроение, спросить себя, что чувствую я.</p></div>`},
+{id:'um',t:'Ум и общение',g:'☿',sub:'Меркурий в Раке · 11 дом',q:'Дату первого свидания помнит точно, пароль от госуслуг нет.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Меркурий — это мышление и речь. В Раке он думает сердцем и запоминает эмоции, а не цифры. Её память — архив чувств: кто что сказал, каким тоном и во что был одет.</p><p>Меркурий в 11 доме делает её прирождённым организатором и сетевым человеком. Она сводит людей, создаёт чаты и знает, кому что подарить. В мышлении есть новаторство и желание поменять привычный порядок вещей.</p></div>
+ <div class="blk"><h3>Аспекты Меркурия</h3>${asp([['h','Соединение с Солнцем','Мысли и личность слиты: критику идеи она воспринимает как критику себя.'],['t','Квадрат Марсу','В споре может сказать резче, чем хотела, и потом переживать.']])}</div>
+ <div class="tip"><h3>Совет</h3><p>Перед сообщением на эмоциях посчитать до десяти. А лучше до ста и отправить утром.</p></div>`},
+{id:'love',t:'Любовь',g:'♀',sub:'Венера в Раке · 11 дом',q:'Главный роман её жизни начнётся с дружбы.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Венера показывает, как человек любит и что считает красивым. В Раке Венера хочет заботы, своего гнезда и мужчину, который не исчезнет через неделю. Ей нужна безопасность, а не фейерверк на один вечер. Венера на 25° Рака — поздний градус, эмоционально очень глубокий.</p><p>Венера в 11 доме — классика «из друзей в любовь». Дружба переходит в любовь и наоборот, а искать стоит в своей компании и среди друзей друзей. Даже реклама под её картой на сайте показала мужчину с кольцом.</p></div>
+ <div class="blk"><h3>Аспекты Венеры</h3>${asp([['t','Оппозиция Нептуну','Розовые очки размером с иллюминатор. Влюбляется в образ, а потом удивляется носкам под кроватью. Отсюда и «Принцесса».'],['t','Квадрат Сатурну','Любовь приходит не сразу, через проверки и задержки. Что выдержит проверку, будет прочным.'],['h','Трин Плутону','Если любит, то глубоко, со страстью и перерождением.'],['h','Секстиль Марсу','Умеет флиртовать и сделать первый шаг, если очень надо.'],['h','Секстиль Северному узлу','Правильный партнёр подталкивает её к росту и деньгам.']])}</div>
+ <div class="tip"><h3>Совет</h3><p>Влюбилась? Проверить человека через три месяца поступков, а не через три недели переписки.</p></div>`},
+{id:'partner',t:'Партнёр мечты',g:'♒',sub:'7 дом в Водолее · управители Уран и Сатурн',q:'Ей нужен немного «инопланетянин», но надёжный.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Куспид 7 дома показывает, какой партнёр нам нужен. У Тамары это Водолей: умный, свободный, необычный человек со своими взглядами. Зануда ей быстро наскучит, а вечно пропадающий кадр будет держать в тревоге.</p><p>Управитель Уран стоит в 6 доме: встреча возможна через работу, коллег или общий проект. Второй управитель Сатурн в 9 доме: партнёр может быть старше, иностранцем, из другого города или связан с образованием и путешествиями.</p></div>
+ <div class="blk"><h3>Портрет</h3><ul><li>Сначала друг, потом любимый.</li><li>Умный, с чувством юмора, немного странный.</li><li>Даёт свободу, но не исчезает.</li><li>Расширяет её мир: поездки, учёба, новые взгляды.</li></ul></div>
+ <div class="blk"><h3>Совместимость по стихиям</h3><p>Легче всего с водными знаками (Рак, Скорпион, Рыбы), которые понимают её чувства. С земными (Телец, Дева, Козерог) вырастает опора, которой ей не хватает. Водолей по 7 дому даёт притяжение «противоположностей». Это условная схема: настоящую совместимость считают по двум картам.</p></div>`},
+{id:'mars',t:'Страсть и конфликты',g:'♂',sub:'Марс в Весах · 2 дом',q:'Сама не завоёвывает: ей важно, чтобы добивались её.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Марс — это энергия, действие и злость. В Весах он в изгнании, то есть ему неудобно: Весы хотят гармонии, а Марс хочет драки. Поэтому конфликтов она избегает, молча копит недовольство и потом взрывается «на ровном месте».</p><p>Марс во 2 доме направляет энергию на деньги и ресурсы. Это жилка предпринимательницы и умение всего добиваться своим трудом.</p></div>
+ <div class="blk"><h3>Аспекты Марса</h3>${asp([['t','Квадрат Солнцу и Меркурию','Внутренний спор «хочу помочь» против «надо заработать».'],['h','Трин Урану и Нептуну','Энергия на творчество и необычные идеи, интуиция в действиях.'],['h','Секстиль Плутону','В кризис мобилизуется. Когда прижмёт, сделает невозможное.']])}</div>
+ <div class="tip"><h3>Совет</h3><p>Говорить о недовольстве сразу и спокойно, пока оно маленькое. Ей подойдёт спорт с партнёром: танцы, теннис, йога в паре.</p></div>`},
+{id:'money',t:'Деньги',g:'♍',sub:'2 дом в Деве · Марс и Северный узел',q:'Деньги приходят через людей, а уходят через корзину на маркетплейсе.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>2 дом — личные деньги и самооценка. В Деве он хочет порядка, расчёта и полезного труда. При этом в нём стоят импульсивный Марс и кармический Северный узел. Получается, что деньги для неё — главный урок жизни, а не просто тема.</p><p>Управитель 2 дома Меркурий стоит в 11, поэтому доход идёт через связи, рекомендации, блог и командные проекты. Чем шире круг общения, тем толще кошелёк.</p></div>
+ <div class="blk"><h3>Как это проявляется</h3><ul><li>Плохое настроение лечится доставкой.</li><li>Траты на красивое: косметика, одежда, декор, цветы.</li><li>Неловко брать деньги со своих, хотя именно они главные клиенты.</li><li>Умеет зарабатывать сама, когда есть цель.</li></ul></div>
+ <div class="tip"><h3>Совет</h3><p>Своё дело в красоте, эстетике или услугах, чтобы траты на красоту стали инвестицией. И правило 24 часов для любой покупки дороже ужина.</p></div>`},
+{id:'career',t:'Карьера и призвание',g:'♉',sub:'MC в Тельце · управитель Венера в 11 доме',q:'С 9 до 18 в одном кабинете для неё как тюрьма.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>MC — вершина карты, призвание и репутация. Телец связывает его с красотой, комфортом, вкусом и тем, что приятно потрогать или попробовать. Управительница MC Венера стоит в 11 доме, поэтому карьера растёт через команду, аудиторию и личный бренд.</p></div>
+ <div class="blk"><h3>Подходящие сферы</h3><ul><li>SMM, маркетинг, контент, блогинг.</li><li>Ивенты и работа с сообществами.</li><li>HR, психология, коучинг.</li><li>Beauty, дизайн, мода, интерьеры, еда.</li><li>Цифровые продукты для людей.</li></ul></div>
+ <div class="tip"><h3>Совет</h3><p>Строить карьеру через видимость: портфолио, соцсети, рекомендации. Её работа должна быть видна людям.</p></div>`},
+{id:'work',t:'Работа и режим',g:'♃',sub:'Юпитер и Уран в 6 доме',q:'Многостаночница: основная работа, подработка и хобби, которое приносит деньги.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>6 дом — ежедневная работа, режим и самочувствие. Юпитер здесь даёт любовь коллег, творчество в работе и желание делать полезное для людей. Секстиль Сатурну добавляет дисциплину: если тема её зажгла, она будет системно учиться и расти.</p><p>Уран в 6 доме, в своей обители. Технологии, фриланс, удалёнка, гибкий график и совмещение нескольких профессий. Однообразный труд ей быстро надоедает, а из смеси направлений рождается ноу-хау.</p></div>
+ <div class="blk"><h3>Режим</h3><p>С Ураном в 6 доме жёсткий режим не держится, а без режима нервная система устаёт. Ей подходит гибкая рутина: несколько опорных привычек вместо расписания по минутам.</p></div>`},
+{id:'home',t:'Семья и корни',g:'♇',sub:'Плутон в 4 доме',q:'Дом — крепость, а в семье она хочет быть главной.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>4 дом — корни, семья, дом. Плутон здесь даёт большую ответственность за близких и желание быть для них абсолютным авторитетом. В роду могли быть семейные тайны или сильная, давящая фигура. Есть талант разбираться в прошлом и видеть его скрытый смысл.</p><p>Точный квадрат Луны к Плутону подсказывает, что отношения с мамой насыщенные: много любви и много контроля с одной из сторон.</p></div>
+ <div class="tip"><h3>Совет</h3><p>Свой угол, даже маленький, важнее престижного района. Пока у неё нет своей территории, ей тревожно.</p></div>`},
+{id:'kids',t:'Творчество и дети',g:'♆',sub:'Нептун в 5 доме · 5 дом в Стрельце',q:'Ради любви способна на безумные романтические поступки.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>5 дом — творчество, романы, удовольствия и дети. Нептун здесь даёт богатое воображение, чувство гармонии, любовь к музыке и красоте. Минус: склонность идеализировать людей и влюбляться в мечту.</p><p>Управитель 5 дома Юпитер стоит в 6 доме. Она будет заботливой, вовлечённой мамой, а дети станут её любимым проектом. Идеи для воспитания она будет брать из книг, поездок и новых знаний.</p></div>
+ <div class="tip"><h3>Совет</h3><p>Обязательно иметь творческое хобби: музыку, рисование, фото или танцы. Это лучший антистресс для её карты.</p></div>`},
+{id:'study',t:'Учёба и путешествия',g:'♄',sub:'Сатурн в Овне · 9 дом',q:'Вечная студентка с железными убеждениями.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>9 дом — образование, путешествия и мировоззрение. Сатурн здесь даёт любовь к фундаментальным знаниям и философии. Если она во что-то поверила, переубедить невозможно.</p><p>В Овне Сатурн в падении: образование и поездки даются с задержками, бюрократией и сомнениями «а точно ли мне надо». Но выученное с трудом становится её профессией и авторитетом. И именно 9 дом в 2027 году посетит транзитный Сатурн.</p></div>
+ <div class="blk"><h3>Аспекты Сатурна</h3>${asp([['h','Секстиль Юпитеру','Системная учёба превращается в работу и деньги.'],['t','Квадрат Венере','Иногда выбор между любовью и переездом или учёбой.']])}</div>`},
+{id:'karma',t:'Кармическая задача',g:'☊',sub:'Северный узел в Деве · 2 дом',q:'Меньше ждать принца с деньгами, больше становиться королевой со своим бюджетом.',
+ b:`<div class="blk"><h3>Как это читается</h3><p>Лунные узлы — ось развития. Южный узел (Рыбы, 8 дом) показывает привычное из прошлого: растворяться в других, жить чужими эмоциями и деньгами, ждать чуда. Это зона комфорта, из которой пора выходить.</p><p>Северный узел (Дева, 2 дом) ведёт к своим деньгам, порядку, режиму, навыкам и уважению к своему труду. Трин Нептуна к узлу подсказывает, что путь лежит через творчество, а секстиль Венеры добавляет красоту и любимое дело.</p></div>
+ <div class="tip"><h3>Задание на жизнь</h3><p>Назвать цену своей работы и не извиняться за неё.</p></div>`},
+{id:'power',wide:1,t:'Суперсилы и слабые места',g:'✦',sub:'Сводка карты',q:'Каждая её слабость — обратная сторона силы.',vote:0,
+ b:`<div class="tbl"><table><thead><tr><th>Суперсила</th><th>Слабое место</th></tr></thead><tbody>
+ <tr><td>Эмпатия и чутьё на людей (вода 10)</td><td>Быт, порядок и планирование (земля 1)</td></tr>
+ <tr><td>Умение собирать людей (три планеты в 11 доме)</td><td>Зависимость от мнения компании и родных</td></tr>
+ <tr><td>Стартует быстро (кардинальный крест 11)</td><td>Бросает на полпути (фиксированный крест 2)</td></tr>
+ <tr><td>Глубокие чувства и верность (Венера трин Плутон)</td><td>Розовые очки (Венера оппозиция Нептун)</td></tr>
+ <tr><td>Перерождение после кризисов (Луна квадрат Плутон)</td><td>Долгие обиды и ревность</td></tr>
+ <tr><td>Изобретательность в работе (Уран в 6 доме)</td><td>Скука от рутины</td></tr>
+ <tr><td>Дипломатия и вкус (Марс в Весах)</td><td>Импульсивные траты и накопленная злость</td></tr></tbody></table></div>`},
+{id:'forecast',t:'Прогноз 2026–2032',g:'♅',sub:'Транзиты, даты примерные',q:'2027 — год экзамена Сатурна и нового старта Юпитера.',vote:0,
+ b:`<div id="tl"></div><p class="note">Даты указаны по годам и сезонам. Для точных дней нужен расчёт транзитов.</p>`},
+{id:'y2027',wide:1,t:'2027 по сферам',g:'♃',sub:'Что делать в главный год',q:'Год, когда придуманное уходит, а настоящее остаётся.',
+ b:`<div class="cards">
+ <div><h3>Любовь</h3><p>Сатурн проверяет отношения на серьёзность: либо решительный шаг, либо расставание с тем, что не тянет. Новое знакомство летом 2027 года выглядит перспективно, особенно через друзей или в поездке.</p></div>
+ <div><h3>Деньги</h3><p>Хорошее время, чтобы впервые поднять цену, оформить своё дело или найти постоянный источник дохода. Импульсивные траты на «новую себя» стоит контролировать.</p></div>
+ <div><h3>Карьера</h3><p>Уран в 10 доме может внезапно сменить направление. Лучшее вложение года — обучение, которое даст новую профессию.</p></div>
+ <div><h3>Учёба и поездки</h3><p>Возвращение Сатурна в 9 доме: курсы, второе образование, сертификат, переезд или долгая поездка за границу.</p></div>
+ <div><h3>Образ</h3><p>Юпитер на Асценденте: новая причёска, стиль, фото, блог. Её заметят, поэтому стоит быть видимой.</p></div>
+ <div><h3>Внутреннее</h3><p>Нептун к Солнцу размывает ориентиры. Помогают психолог, дневник и люди, которые говорят правду.</p></div></div>`},
+{id:'qs',t:'Вопросы гостье',g:'?',sub:'Что спросили бы в студии',q:'Отвечай честно: звёзды всё видят.',vote:0,
+ b:`<ol class="qs"><li>Сколько общих чатов ты администрируешь прямо сейчас?</li><li>Последний раз, когда ты влюбилась в друга, чем всё закончилось?</li><li>Что лежит в корзине маркетплейса прямо сейчас?</li><li>Мама одобрила последнего парня?</li><li>Сколько у тебя работ, если честно считать подработки?</li><li>Ты помнишь, что тебе сказали на выпускном? А пароль от почты?</li><li>Какую поездку или учёбу ты откладываешь уже несколько лет?</li></ol>`}
+];
+const vY='Согласна',vN='Мимо';
+document.getElementById('deck').innerHTML=S.map(s=>`<section class="band card" id="s-${s.id}" data-t="${s.t}"><div class="slide sl"><div class="lft"><div class="med" data-g="${s.g}"></div><h2 class="gold">${s.t}</h2><div class="sub">${s.sub}</div><p class="verdict">${s.q}</p>${s.vote===0?'':`<div class="vote" data-id="${s.id}"><button class="yes" aria-pressed="false">${vY}</button><button class="no" aria-pressed="false">${vN}</button></div>`}</div><div class="rgt${s.wide?' wide':''}">${s.b}</div></div></section>`).join('');
+
+const E=[['Вода',10,1],['Воздух',4,1],['Огонь',2,1],['Земля',1,1],['Кардинальный',11],['Подвижный',4],['Фиксированный',2]];
+document.getElementById('elem').innerHTML=E.map(e=>`<div class="mrow${e[2]?' w':''}"><span>${e[0]}</span><i style="width:${e[1]/11*100}%"></i><em>${e[1]}</em></div>`).join('');
+
+const T=[['Весна 2026','уже прошло','Сатурн в квадрате к Солнцу и Меркурию, в оппозиции к Марсу','Усталость, давление, проверка на прочность. Было тяжело? Это был разгон перед 2027 годом.'],
+['2027','отголоски до 2028','Возвращение Сатурна в 9 доме','Итоги первых 30 лет. Уходит то, что не работает. Время учёбы, переезда, новой квалификации, поездки за границу.',1],
+['Лето 2027','примерно','Юпитер на Асценденте','Старт 12-летнего цикла удачи: новый образ, внимание, популярность, удачные знакомства.',1],
+['2027–2028','','Сатурн в квадрате к Венере','Проверка отношений: решительный шаг или расставание с тем, что не тянет.'],
+['2026–2028','','Нептун в аспекте к Солнцу','Туман и вопрос «кто я вообще». Не верить обещаниям золотых гор, перепроверять договоры.'],
+['2026–2032','','Уран в Близнецах в 10 доме','Резкие повороты в карьере, смена профессии, внезапные предложения, работа через интернет.'],
+['2027–2029','','Плутон в Водолее по 6 дому','Пересборка графика, режима и привычек. Старый формат работы уйдёт.']];
+document.getElementById('tl').innerHTML=T.map(r=>`<div class="ev${r[4]?' big':''}"><div class="w">${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</div><div><h3>${r[2]}</h3><p>${r[3]}</p></div></div>`).join('');
+
+const asc=149.07;
+const P=[['☉','Солнце',93.73],['☽','Луна',333.66],['☿','Меркурий',93.06],['♀','Венера',115.72],['♂','Марс',182.64],['♃','Юпитер',321.57],['♄','Сатурн',19.19],['♅','Уран',307.97],['♆','Нептун',299.24],['♇','Плутон',243.43],['☊','С. узел',173.1]];
+const H=[149.07,168.13,193.05,226.1,267.07,302.08,329.07,348.13,13.05,46.1,87.07,122.08];
+const Z=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const A=[[0,2,'h'],[0,1,'h'],[1,2,'h'],[1,9,'t'],[0,4,'t'],[2,4,'t'],[3,6,'t'],[3,8,'t'],[3,9,'h'],[4,7,'h'],[4,8,'h'],[8,10,'h'],[3,4,'h'],[3,10,'h'],[4,9,'h'],[5,6,'h'],[7,9,'h'],[8,9,'h']];
+const wheel=document.getElementById('wheel');
+const pt=(cx,cy,r,lon)=>{const a=(180+lon-asc)*Math.PI/180;return[cx+r*Math.cos(a),cy-r*Math.sin(a)]};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const stars=[];for(let i=0;i<80;i++)stars.push([rnd(),rnd(),rnd()]);
+const draw=()=>{
+ const W=wheel.clientWidth;if(!W)return;const c=W/2,R=c*.96,rz=R*.84,rh=R*.7,ra=R*.42;
+ const fz=Math.max(13,W*.034),fp=Math.max(14,W*.04);
+ let s=`<svg viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="wg" cx="50%" cy="42%"><stop offset="0" stop-color="#2a55c8"/><stop offset="1" stop-color="#081650"/></radialGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#d99a3e"/></linearGradient></defs>`;
+ s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="url(#wg)" stroke="url(#gg)" stroke-width="3"/>`;
+ s+=stars.map((p,i)=>{const x=p[0]*W,y=p[1]*W,d=Math.hypot(x-c,y-c);return(d>R-4||(d>ra&&d<rz))?'':`<circle class="${i%3?'':'tw'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.5+p[2]*1.3).toFixed(1)}" fill="#fff" opacity=".6" style="animation-delay:${(p[2]*4).toFixed(1)}s"/>`}).join('');
+ s+=`<circle cx="${c}" cy="${c}" r="${rz}" fill="none" stroke="#f0c674" stroke-opacity=".7"/><circle cx="${c}" cy="${c}" r="${ra}" fill="#06102f" fill-opacity=".72" stroke="#f0c674" stroke-opacity=".5"/>`;
+ for(let i=0;i<12;i++){const[a,b]=pt(c,c,R,i*30),[x,y]=pt(c,c,rz,i*30);s+=`<line x1="${a}" y1="${b}" x2="${x}" y2="${y}" stroke="#f0c674" stroke-opacity=".7"/>`;
+  const[tx,ty]=pt(c,c,(R+rz)/2,i*30+15);s+=glyph(Z[i],tx,ty,fz,[3,4].includes(i)?'#fff0c4':'#f0c674','',fz*.85)}
+ H.forEach((h,i)=>{const ang=[0,3,6,9].includes(i);const[a,b]=pt(c,c,rz,h),[x,y]=pt(c,c,ra,h);s+=`<line x1="${a}" y1="${b}" x2="${x}" y2="${y}" stroke="${ang?'#f0c674':'#b9c3e0'}" stroke-opacity="${ang?.95:.35}" stroke-width="${ang?2:1}"/>`;
+  const nx=h+((H[(i+1)%12]-h+360)%360)/2;const[lx,ly]=pt(c,c,ra+W*.03,nx);s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="${Math.max(11,W*.022)}" fill="#b9c3e0">${i+1}</text>`});
+ A.forEach(a=>{const[x1,y1]=pt(c,c,ra,P[a[0]][2]),[x2,y2]=pt(c,c,ra,P[a[1]][2]);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a[2]=='h'?'#7fe0d0':'#ff8fa3'}" stroke-opacity=".8" stroke-width="1.5"/>`});
+ const so=P.map((p,i)=>[i,p[2]]).sort((a,b)=>a[1]-b[1]);let last=-99,lv=0;
+ so.forEach(([i,l])=>{lv=(l-last<7)?lv+1:0;last=l;const r=rh-lv*W*.07;const[x,y]=pt(c,c,r,l);
+  s+=`<circle cx="${x}" cy="${y}" r="${fp*.72}" fill="#0b1a4d" stroke="#f0c674" stroke-opacity=".7"/>`+glyph(P[i][0],x,y,fp,i<2?'#fff0c4':'#f3ecdc',`<title>${P[i][1]}</title>`,fp*.88)});
+ const[ax,ay]=pt(c,c,R*.9,asc-6);s+=`<text x="${ax}" y="${ay}" font-size="13" font-weight="700" fill="#fff0c4" text-anchor="start">ASC</text></svg>`;
+ wheel.innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe(wheel);
+
+const PL=[['Солнце','3°43′ Рак','11',''],['Луна','3°39′ Рыбы','7',''],['Меркурий','3°03′ Рак','11',''],['Венера','25°43′ Рак','11',''],['Марс','2°38′ Весы','2','изгнание'],['Юпитер R','21°34′ Водолей','6',''],['Сатурн','19°11′ Овен','9','падение'],['Уран R','7°58′ Водолей','6','обитель'],['Нептун R','29°14′ Козерог','5','падение'],['Плутон R','3°26′ Стрелец','4',''],['Северный узел','23°05′ Дева','2','']];
+const HS=[['1 · Asc','29°04′ Лев','Солнце в 11'],['2','18°08′ Дева','Меркурий в 11'],['3','13°03′ Весы','Венера в 11'],['4 · IC','16°06′ Скорпион','Плутон в 4, Марс во 2'],['5','27°04′ Стрелец','Юпитер в 6'],['6','2°05′ Водолей','Уран в 6, Сатурн в 9'],['7 · Dsc','29°04′ Водолей','Уран в 6, Сатурн в 9'],['8','18°08′ Рыбы','Нептун в 5, Юпитер в 6'],['9','13°03′ Овен','Марс во 2, Плутон в 4'],['10 · MC','16°06′ Телец','Венера в 11'],['11','27°04′ Близнецы','Меркурий в 11'],['12','2°05′ Лев','Солнце в 11']];
+const AS=[['Солнце · Меркурий','соединение','0°38′'],['Солнце · Луна','трин','120°20′'],['Луна · Меркурий','трин','120°38′'],['Луна · Плутон','квадрат','90°33′'],['Солнце · Марс','квадрат','89°38′'],['Меркурий · Марс','квадрат','89°38′'],['Венера · Сатурн','квадрат','96°48′'],['Венера · Нептун','оппозиция','176°45′'],['Венера · Плутон','трин','128°26′'],['Марс · Уран','трин','125°58′'],['Марс · Нептун','трин','117°14′'],['Нептун · Узел','трин','126°00′'],['Венера · Марс','секстиль','67°38′'],['Венера · Узел','секстиль','58°59′'],['Марс · Плутон','секстиль','61°26′'],['Юпитер · Сатурн','секстиль','58°11′'],['Уран · Плутон','секстиль','64°33′'],['Нептун · Плутон','секстиль','56°33′']];
+const tb=(h,rows,n)=>`<div class="tbl" style="margin-top:18px"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i==n?'n':''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+document.getElementById('tech').innerHTML=tb(['Планета','Положение','Дом','Сила'],PL,1)+tb(['Дом','Куспид','Управитель'],HS,1)+tb(['Аспект','Тип','Угол'],AS,2)+'<p class="note">R — ретроградная планета. Первые четыре аспекта точные.</p>';
+
+const slides=[...document.querySelectorAll('[data-t]')];
+const toc=document.getElementById('toc');
+toc.innerHTML=slides.map((s,k)=>`<a href="#${s.id}"><span>${k+1}</span>${s.dataset.t}</a>`).join('');
+let ready=false;
+const links=[...toc.querySelectorAll('a')];
+let cur=0;
+const setCur=i=>{if(ready&&i!==cur)sfx('swipe');cur=i;document.getElementById('cnt').textContent=`${i+1} / ${slides.length}`;document.getElementById('curT').textContent=slides[i].dataset.t;document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';links.forEach((l,k)=>l.classList.toggle('on',k===i));slides.forEach((s,k)=>s.classList.toggle('on',ready&&k===i))};
+const track=document.getElementById('track');
+const idx=()=>Math.round(track.scrollLeft/track.clientWidth);
+track.addEventListener('scroll',()=>{const i=idx();if(i!==cur&&i>=0&&i<slides.length)setCur(i)},{passive:true});
+setCur(0);
+const sm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const to=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:sm()});setCur(i)};
+const go=d=>to(cur+d);
+const menu=document.getElementById('menu'),mB=document.getElementById('menuB');
+const closeM=()=>{if(menu.hidden)return;menu.hidden=true;mB.setAttribute('aria-expanded','false')};
+const openM=()=>{sfx('tap');menu.hidden=false;mB.setAttribute('aria-expanded','true');links[cur].focus()};
+links.forEach((l,k)=>l.addEventListener('click',e=>{e.preventDefault();closeM();to(k)}));
+mB.addEventListener('click',()=>menu.hidden?openM():closeM());
+document.getElementById('menuX').addEventListener('click',()=>{sfx('tap');closeM()});
+menu.addEventListener('click',e=>{if(e.target===menu)closeM()});
+const sndB=document.getElementById('snd');
+const showSnd=()=>sndB.setAttribute('aria-pressed',String(snd.on));
+showSnd();
+sndB.addEventListener('click',()=>{setSound(!snd.on);showSnd()});
+
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();return}if(!ready&&e.key==='Enter'){e.preventDefault();openIntro();return}if(!ready||!menu.hidden||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+const rr=new ResizeObserver(()=>{track.scrollTo({left:cur*track.clientWidth})});rr.observe(track);
+const st=document.getElementById('stars');let sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+st.insertAdjacentHTML('beforeend',Array.from({length:120},()=>{const z=(1+rn()*2).toFixed(1);return `<i style="left:${(rn()*100).toFixed(2)}%;top:${(rn()*100).toFixed(2)}%;width:${z}px;height:${z}px;animation-delay:${(rn()*4).toFixed(1)}s;animation-duration:${(2.5+rn()*3).toFixed(1)}s"></i>`}).join(''));
+const ring=document.getElementById('ring');const ringSvg=()=>{let rg='<circle cx="200" cy="200" r="188" fill="none" stroke="#f0c674" stroke-opacity=".7"/><circle cx="200" cy="200" r="142" fill="none" stroke="#f0c674" stroke-opacity=".45"/><circle cx="200" cy="200" r="60" fill="none" stroke="#f0c674" stroke-opacity=".25"/>';
+for(let k=0;k<72;k++){const a=k*5*Math.PI/180,l=k%6?182:176;rg+=`<line x1="${200+188*Math.cos(a)}" y1="${200+188*Math.sin(a)}" x2="${200+l*Math.cos(a)}" y2="${200+l*Math.sin(a)}" stroke="#f0c674" stroke-opacity=".6"/>`}
+for(let k=0;k<12;k++){const a=(k*30+15-90)*Math.PI/180,b=k*30*Math.PI/180;rg+=`<line x1="${200+142*Math.cos(b)}" y1="${200+142*Math.sin(b)}" x2="${200+188*Math.cos(b)}" y2="${200+188*Math.sin(b)}" stroke="#f0c674" stroke-opacity=".5"/>`+glyph(Z[k],200+165*Math.cos(a),200+165*Math.sin(a),20,'#f0c674','',19)}
+return rg};ring.innerHTML=ringSvg();
+const intro=document.getElementById('intro');
+function openIntro(){if(ready)return;ready=true;initA();sfx('open');startMusic();intro.classList.add('out');setTimeout(()=>intro.remove(),950);slides[cur].classList.add('on');document.getElementById('next').focus({preventScroll:true})}
+document.getElementById('go').addEventListener('click',openIntro);
+let fear=0;document.getElementById('fear').addEventListener('click',e=>{initA();if(fear++){openIntro();return}sfx('no');e.currentTarget.textContent='Звёзды не кусаются'});
+document.getElementById('go').focus({preventScroll:true});
+const renderMeds=()=>{document.querySelectorAll('.med[data-g]').forEach(m=>{m.innerHTML=med(m.dataset.g)})};
+renderMeds();
+const DESK=matchMedia('(min-width:1000px) and (min-height:620px)');
+const fitAll=()=>{document.querySelectorAll('.card>.slide').forEach(s=>{if(!DESK.matches){s.style.fontSize='';return}
+ const id=s.parentElement.id;let lo=id==='s-data'?11:id==='s-cover'?11:13,hi=id==='s-cover'?18:21;s.style.fontSize=hi+'px';if(s.scrollHeight<=s.clientHeight+1){return}
+ for(let k=0;k<7;k++){const m=(lo+hi)/2;s.style.fontSize=m+'px';if(s.scrollHeight<=s.clientHeight)lo=m;else hi=m}let f=lo;s.style.fontSize=f+'px';while(s.scrollHeight>s.clientHeight&&f>10){f-=.25;s.style.fontSize=f+'px'}})};
+fitAll();
+let fT;const rf=new ResizeObserver(()=>{clearTimeout(fT);fT=setTimeout(fitAll,120)});rf.observe(document.body);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in gc)delete gc[k];renderMeds();draw();fitAll();ring.innerHTML=ringSvg()});
+const votes={};const total=document.querySelectorAll('.vote').length;
+const upd=()=>{const v=Object.values(votes),y=v.filter(x=>x).length,n=v.length,p=n?Math.round(y/n*100):0;
+ document.getElementById('pct').textContent=p+'%';document.getElementById('trk').style.width=p+'%';
+ document.getElementById('scoreTxt').textContent=n?`Попаданий ${y} из ${n} отвеченных (всего слайдов с вопросом ${total}). ${p>=70?'Звёзды не врут!':p>=40?'Где-то попали, где-то Луна в тумане.':'Похоже, время рождения сбито. Проверь Асцендент!'}`:'Отвечай «Согласна» или «Мимо» на каждом слайде, и здесь появится процент попадания.'};
+document.addEventListener('click',e=>{const b=e.target.closest('.vote button');if(!b)return;const box=b.parentElement,id=box.dataset.id,was=b.getAttribute('aria-pressed')==='true';
+ box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(was)delete votes[id];else{b.setAttribute('aria-pressed','true');votes[id]=b.classList.contains('yes')}sfx(was?'tap':(b.classList.contains('yes')?'yes':'no'));upd()});
+}
+</script>
+</body>
+</html>
